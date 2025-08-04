@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+    <input type="password" name="password" id="password-input">
+    <button type="button">Submit</button>
+
+    <div id="feedback"></div>
+
+    <script>
+        let input = document.querySelector('button');
+        let passwordInput = document.querySelector('#password-input');
+
+        input.addEventListener('click', async function(event){
+            let feedbackDiv = document.querySelector('#feedback');
+            feedbackDiv.innerHTML = '';
+
+            if (passwordInput.value.length < 8)
+            {
+                alert('Passwords must be at least 8 characters');
+                return;
+            }
+
+            let response = await fetch("/verify?password=" +  passwordInput.value);
+            let json = await response.json();
+            let count = parseInt(json.count);
+
+
+            if(count === 0){
+               feedbackDiv.innerHTML = '<p style="color: green">Everything is good.</p>';
+            }else{
+               feedbackDiv.innerHTML = '<p style="color: red">Bad news...</p>';
+            }
+
+        });
+    </script>
+
+{% endblock %}
